@@ -31,8 +31,8 @@ export function MinimalTemplate({
         ) : null}
       </header>
 
-      <div className="mt-6 grid grid-cols-12 gap-8">
-        <section className="col-span-7">
+      <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-12">
+        <section className="md:col-span-7">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-900">
             {t.experienceTitle}
           </h2>
@@ -40,7 +40,7 @@ export function MinimalTemplate({
             {cv.experience.length ? (
               cv.experience.map((x) => (
                 <article key={x.id}>
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <div className="min-w-0">
                       <div className="font-medium">{x.role || t.rolePlaceholder}</div>
                       <div className="text-sm text-zinc-600">
@@ -68,7 +68,7 @@ export function MinimalTemplate({
           </div>
         </section>
 
-        <aside className="col-span-5">
+        <aside className="md:col-span-5">
           <h2 className="text-xs font-semibold uppercase tracking-wide text-zinc-900">
             {t.educationTitle}
           </h2>

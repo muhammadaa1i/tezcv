@@ -51,8 +51,8 @@ export default async function LocaleLayout(props: {
       <body className="min-h-full bg-zinc-50 text-zinc-900 dark:bg-black dark:text-zinc-50">
         <div className="flex min-h-full flex-col">
           <header className="border-b border-zinc-200 bg-white/90 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
-            <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3">
-              <div className="flex items-center gap-4">
+            <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-wrap items-center gap-4">
                 <Link href={localePath(locale, "/")} className="text-sm font-semibold tracking-tight">
                   {dict.layout.brand}
                 </Link>

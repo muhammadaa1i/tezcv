@@ -27,7 +27,7 @@ export function LanguageSwitcher({
   const pathname = usePathname();
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-2 py-1 text-xs shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+    <div className="inline-flex w-full flex-wrap items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white px-2 py-1 text-xs shadow-sm sm:w-auto sm:justify-start dark:border-zinc-800 dark:bg-zinc-950">
       <span className="px-1 text-zinc-600 dark:text-zinc-300">{label}</span>
       {LOCALES.map((locale) => {
         const active = currentLocale === locale;

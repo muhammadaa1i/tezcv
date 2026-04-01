@@ -28,11 +28,11 @@ export function CvPreview({
         className={
           forPrint
             ? "bg-white p-8 print:shadow-none print:ring-0"
-            : "bg-white p-8 shadow-sm ring-1 ring-zinc-200"
+            : "w-full bg-white p-4 shadow-sm ring-1 ring-zinc-200 sm:p-6 lg:w-[210mm] lg:p-8"
         }
         style={{
-          width: forPrint ? "100%" : "210mm",
-          minHeight: forPrint ? undefined : "297mm",
+          width: forPrint ? "100%" : undefined,
+          minHeight: forPrint ? undefined : undefined,
         }}
       >
         <TemplateSwitch templateId={cv.templateId} cv={cv} dictionary={dictionary} />

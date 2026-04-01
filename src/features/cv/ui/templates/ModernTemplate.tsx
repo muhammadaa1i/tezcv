@@ -14,7 +14,7 @@ export function ModernTemplate({
   return (
     <div className="bg-white text-zinc-900">
       <header className="rounded-lg bg-zinc-900 px-6 py-5 text-white">
-        <div className="flex items-start justify-between gap-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
           <div className="min-w-0">
             <h1 className="truncate text-2xl font-semibold tracking-tight">
               {fullName || t.fullNamePlaceholder}
@@ -28,7 +28,7 @@ export function ModernTemplate({
               </p>
             ) : null}
           </div>
-          <div className="shrink-0 text-right text-xs text-zinc-200">
+          <div className="text-left text-xs text-zinc-200 sm:shrink-0 sm:text-right">
             <div>{cv.basics.email}</div>
             <div>{cv.basics.phone}</div>
             {cv.basics.location ? <div>{cv.basics.location}</div> : null}
@@ -37,8 +37,8 @@ export function ModernTemplate({
         </div>
       </header>
 
-      <main className="mt-5 grid grid-cols-12 gap-6">
-        <aside className="col-span-4">
+      <main className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <aside className="md:col-span-4">
           <section className="rounded-lg border border-zinc-200 p-4">
             <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-900">
               {t.skillsTitle}
@@ -82,7 +82,7 @@ export function ModernTemplate({
           </section>
         </aside>
 
-        <section className="col-span-8">
+        <section className="md:col-span-8">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-900">
             {t.experienceTitle}
           </h2>
@@ -90,7 +90,7 @@ export function ModernTemplate({
             {cv.experience.length ? (
               cv.experience.map((x) => (
                 <article key={x.id} className="rounded-lg border border-zinc-200 p-4">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <div className="min-w-0">
                       <div className="font-medium">{x.role || t.rolePlaceholder}</div>
                       <div className="text-sm text-zinc-600">

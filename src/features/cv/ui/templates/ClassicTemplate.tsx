@@ -14,14 +14,14 @@ export function ClassicTemplate({
   return (
     <div className="bg-white text-zinc-900">
       <header className="border-b border-zinc-200 pb-4">
-        <div className="flex items-baseline justify-between gap-6">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">
               {fullName || t.fullNamePlaceholder}
             </h1>
             <p className="text-sm text-zinc-600">{cv.basics.title || t.titlePlaceholder}</p>
           </div>
-          <div className="text-right text-xs text-zinc-600">
+          <div className="text-left text-xs text-zinc-600 sm:text-right">
             <div>{cv.basics.email}</div>
             <div>{cv.basics.phone}</div>
             {cv.basics.location ? <div>{cv.basics.location}</div> : null}
@@ -32,8 +32,8 @@ export function ClassicTemplate({
         ) : null}
       </header>
 
-      <main className="mt-5 grid grid-cols-12 gap-6">
-        <section className="col-span-8">
+      <main className="mt-5 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <section className="md:col-span-8">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-900">
             {t.experienceTitle}
           </h2>
@@ -41,7 +41,7 @@ export function ClassicTemplate({
             {cv.experience.length ? (
               cv.experience.map((x) => (
                 <article key={x.id} className="break-inside-avoid">
-                  <div className="flex items-baseline justify-between gap-4">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                     <div className="min-w-0">
                       <div className="font-medium">{x.role || t.rolePlaceholder}</div>
                       <div className="text-sm text-zinc-600">
@@ -69,7 +69,7 @@ export function ClassicTemplate({
           </div>
         </section>
 
-        <aside className="col-span-4">
+        <aside className="md:col-span-4">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-zinc-900">
             {t.educationTitle}
           </h2>

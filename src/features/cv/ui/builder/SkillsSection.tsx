@@ -33,7 +33,7 @@ export function SkillsSection({ dictionary }: SkillsSectionProps) {
       </div>
       <div className="mt-4 space-y-3">
         {skills.fields.map((field, idx) => (
-          <div key={field.id} className="flex items-start gap-3">
+          <div key={field.id} className="flex flex-col gap-3 sm:flex-row sm:items-start">
             <input type="hidden" {...register(`skills.${idx}.id` as const)} />
             <div className="flex-1">
               <Field
@@ -43,7 +43,7 @@ export function SkillsSection({ dictionary }: SkillsSectionProps) {
                 <Input {...register(`skills.${idx}.name` as const)} />
               </Field>
             </div>
-            <div className="w-40">
+            <div className="w-full sm:w-40">
               <Field label={dictionary.levelLabel}>
                 <select
                   className="h-10 w-full rounded-md border border-zinc-200 bg-white px-3 text-sm text-zinc-900 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-50"
@@ -55,8 +55,13 @@ export function SkillsSection({ dictionary }: SkillsSectionProps) {
                 </select>
               </Field>
             </div>
-            <div className="pt-6">
-              <Button variant="ghost" size="sm" onClick={() => skills.remove(idx)}>
+            <div className="sm:pt-6">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => skills.remove(idx)}
+                className="w-full sm:w-auto"
+              >
                 {dictionary.removeButton}
               </Button>
             </div>

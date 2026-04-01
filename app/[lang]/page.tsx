@@ -24,23 +24,25 @@ export default async function Home(props: { params: Promise<{ lang: string }> })
   const dict = await getDictionary(locale);
 
   return (
-    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-16">
+    <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-10 sm:py-16">
       <header className="flex flex-col gap-6">
         <div className="inline-flex w-fit items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-700 shadow-sm dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
           {dict.home.badge}
         </div>
-        <h1 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight">
+        <h1 className="max-w-2xl text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
           {dict.home.title}
         </h1>
-        <p className="max-w-2xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
+        <p className="max-w-2xl text-base leading-7 text-zinc-600 dark:text-zinc-400 sm:text-lg sm:leading-8">
           {dict.home.description}
         </p>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <Link href={localePath(locale, "/builder")}>
-            <Button>{dict.home.startButton}</Button>
+          <Link href={localePath(locale, "/builder")} className="w-full sm:w-auto">
+            <Button className="w-full">{dict.home.startButton}</Button>
           </Link>
-          <Link href={localePath(locale, "/builder")}>
-            <Button variant="secondary">{dict.home.templatesButton}</Button>
+          <Link href={localePath(locale, "/builder")} className="w-full sm:w-auto">
+            <Button variant="secondary" className="w-full">
+              {dict.home.templatesButton}
+            </Button>
           </Link>
         </div>
       </header>

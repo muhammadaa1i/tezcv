@@ -95,7 +95,7 @@ export function CvBuilder({ dictionary, locale }: CvBuilderProps) {
       <div className="mx-auto w-full max-w-350 px-4 py-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div className="w-full lg:w-130">
-            <div className="sticky top-6 space-y-6">
+            <div className="space-y-6 lg:sticky lg:top-6">
               <BuilderHeaderCard
                 dictionary={dictionary.builder.header}
                 exporting={exporting}
@@ -112,7 +112,7 @@ export function CvBuilder({ dictionary, locale }: CvBuilderProps) {
 
           <div className="w-full overflow-x-auto lg:flex-1">
             <div className="rounded-lg border border-zinc-200 bg-zinc-50 p-4 dark:border-zinc-800 dark:bg-black">
-              <div className="mb-3 flex items-center justify-between">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <div className="text-sm font-medium text-zinc-900 dark:text-zinc-50">
                   {dictionary.builder.preview.title}
                 </div>

@@ -16,7 +16,7 @@ export function BuilderHeaderCard({
 }: BuilderHeaderCardProps) {
   return (
     <div className="rounded-lg border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h1 className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
             {dictionary.title}
@@ -25,16 +25,17 @@ export function BuilderHeaderCard({
             {dictionary.description}
           </p>
         </div>
-        <div className="flex shrink-0 flex-col gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:shrink-0">
           <Button
             variant="secondary"
             onClick={onExportPdf}
             disabled={exporting}
             title={dictionary.exportHint}
+            className="w-full sm:w-auto"
           >
             {exporting ? dictionary.exportingButton : dictionary.exportButton}
           </Button>
-          <Button variant="ghost" onClick={onReset}>
+          <Button variant="ghost" onClick={onReset} className="w-full sm:w-auto">
             {dictionary.resetButton}
           </Button>
         </div>
